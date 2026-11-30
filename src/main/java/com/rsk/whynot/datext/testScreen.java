@@ -4,6 +4,7 @@ import com.rsk.whynot.Config;
 import com.rsk.whynot.SomeHud;
 import com.rsk.whynot.WhyNot;
 import com.rsk.whynot.calcular.calculadoraScreen;
+import com.rsk.whynot.contadores.contadorScreen;
 import com.rsk.whynot.sonidos.selecsonido;
 
 import net.minecraft.ChatFormatting;
@@ -94,5 +95,15 @@ public class testScreen extends Screen {
                 }
 
         ).bounds(centerX + 70, centerY + 30,80, 20).build());
+
+        this.addRenderableWidget(
+            Button.builder(
+              Component.translatable(WhyNot.MODID + ".agregarContador"), 
+            a -> {this.minecraft.setScreen( new contadorScreen(this) ); }
+            ).bounds(centerX + 70, centerY - 60, 
+                Minecraft.getInstance().font.width(WhyNot.MODID + ".agregarContador") + 5,
+                 20)
+            .build()
+        );
     }
 }

@@ -42,6 +42,7 @@ public class SomeHud {
     // variables para temporizador
     public static int cont_bossbar = 0;
     public static final int CONT_TICK_MAX = (int)(5 * 20); // segs * 20
+    // public static int CONT_TICK_MAX = (int)(Config.tiempo.get() * 20); // segs * 20
 
     // testing
     public static int width_inicial =0;

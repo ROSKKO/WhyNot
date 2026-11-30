@@ -82,6 +82,10 @@ public class WhyNotClient {
         // logica contador
         Minecraft mc = Minecraft.getInstance();
 
+        if(mc.player != null){
+            WhyNot.chequearContadores();
+        }
+
         if (START_TIMER_KEY.consumeClick()) {
             hudContador.startCounter(WhyNot.segundos);
 
@@ -199,7 +203,9 @@ public class WhyNotClient {
         }
 
         if(SomeHud.HayBossBar){
-            if(SomeHud.cont_bossbar < SomeHud.CONT_TICK_MAX && SomeHud.conseguirDatos==false){
+            // if(SomeHud.cont_bossbar < SomeHud.CONT_TICK_MAX && SomeHud.conseguirDatos==false){
+            if(SomeHud.cont_bossbar < Config.tiempo.get() && SomeHud.conseguirDatos==false){ // hace que el refresh rate del texto de progreso se pueda modificar a gusto
+
                 SomeHud.cont_bossbar++;
             } else { // cont_bossbar llega a ser =CONT_TICK_MAX
                 SomeHud.conseguirDatos = true;

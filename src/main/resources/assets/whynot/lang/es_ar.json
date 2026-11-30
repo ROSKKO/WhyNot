@@ -31,6 +31,8 @@
     "whynot.config.fondo":"Define el fondo para el contador de la bossbar",
     "whynot.config.loop":" ON = El contador volvera a empezar luego de terminar",
     "whynot.config.minutos" : " ON = El valor escrito en Editbox se toma como minutos, de forma que se multiplica por 60",
+    "whynot.config.tiempo" : "Tiempo",
+    "whynot.config.tiempo.tooltip" : "Tiempo en que se actualiza el cartel de progreso",
 
     
     "whynot.guardar": "Guardar",

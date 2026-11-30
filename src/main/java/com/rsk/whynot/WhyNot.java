@@ -1,8 +1,12 @@
 package com.rsk.whynot;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.rsk.whynot.contadores.contadorClase;
 import com.rsk.whynot.sonidos.sonidos;
 
 import net.neoforged.bus.api.IEventBus;
@@ -24,8 +28,10 @@ public class WhyNot {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static int segundos = 5;
-    public static final String sorpresa = "natalia";
+    // public static final String sorpresa = "natalia";
     public static final String SOR = "na";
+
+    public static LinkedList<contadorClase> contadores = new LinkedList<contadorClase>();
 
 
     public WhyNot(IEventBus modEventBus, ModContainer modContainer) {
@@ -43,4 +49,40 @@ public class WhyNot {
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event){;}
+
+    public static void chequearContadores(){
+        // if( hayContadoresEn(contadores) ){
+        //     for(int c=0;c < contadores.size();c++){
+                // WhyNot.LOGGER.info("Contador >> " + contadores.get(c).nombre +
+                // " Tiempo >> " + contadores.get(c).counterTicks + 
+                // " Terminado? >> " + contadores.get(c).terminado());
+        //         if(contadores.get(c).terminado()){
+        //             contadores.remove(c);
+        //             contadores.get(c).counting = false;
+        //             continue;
+        //         }
+        //         contadores.get(c).counterTicks++;
+
+        //     }
+        // }
+
+        if( hayContadoresEn(contadores) ){
+            for(int c=0;c < contadores.size() && contadores.get(c).counting; c++){
+                if(contadores.get(c).terminado()){
+                    contadores.get(c).counting = false;
+                    contadores.remove(contadores.get(c));
+                    continue;
+                }
+                WhyNot.LOGGER.info("Contador >> " + contadores.get(c).nombre + "\n"+
+                " Tiempo >> " + contadores.get(c).counterTicks + "\n"+
+                " Terminado? >> " + contadores.get(c).terminado());
+                contadores.get(c).tick();
+
+            }
+        }
+    }
+
+    public static boolean hayContadoresEn(LinkedList<contadorClase> lista){
+        return lista.size() > 0;
+    }
 }

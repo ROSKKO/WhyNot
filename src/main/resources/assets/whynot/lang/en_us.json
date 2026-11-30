@@ -33,6 +33,8 @@
   "whynot.config.loop.tooltip":" ON = The countdown will restart when finished",
   "whynot.config.minutos" : "Minutes",
   "whynot.config.minutos.tooltip" : " ON = The value entered will be multiplied by 60",
+  "whynot.config.tiempo" : "Time",
+  "whynot.config.tiempo.tooltip" : "Refresh rate for the progress text",
 
   "whynot.guardar": "Save",
   "whynot.calculadora" : "Calculator",
@@ -40,6 +42,8 @@
   "whynot.sonidos" : "Sounds",
   "whynot.fondos" : "Background",
   "whynot.enter" : "Enter",
+  "whynot.empezar" : "Start",
+  "whynot.agregarContador" : "Add Countdown",
   "whynot.bloquesAdicionales" : "additional blocks",
   "whynot.tiempoCumplidoLoop":"Time Reached - Loop ",
   "whynot.tiempoCumplido" : "Tiempo Reached",
