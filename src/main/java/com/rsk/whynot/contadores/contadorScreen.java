@@ -35,15 +35,16 @@ public class contadorScreen extends Screen {
 
         this.addRenderableWidget(
            Button.builder(
-            Component.translatable(WhyNot.MODID + ".empezar"),
+            Component.translatable(WhyNot.MODID + ".agregar"),
             b -> {
                 if(WhyNot.contadores.size() < CANT_MAX &&
                     !lugarTexto.getValue().isEmpty()){
                     WhyNot.LOGGER.info("Se crea un nuevo contador");
-                    contadorClase contadorNuevo = new contadorClase(width, height , lugarTexto.getValue());
-                    contadoresCola.add(contadorNuevo);
-                    addNuevoContador(contadorNuevo);
-                    lugarTexto.setValue("");
+
+                    contadorClase contadorNuevo = construitRespecto(lugarTexto, tiempo);
+                    if(contadorNuevo!=null){
+                        addNuevoContador(contadorNuevo);
+                    }
                 } else {
                     WhyNot.LOGGER.info("[!!] No se puede crear nuevo contador");
                 }
@@ -52,32 +53,54 @@ public class contadorScreen extends Screen {
         .build()
         ); 
 
-        // TODO: agregar un boton para ajustar el tiempo del contador creado
-
-        // this.addRenderableWidget(
-        //     Button.builder(
-        //         Component.translatable(WhyNot.MODID + ".enter"), null)
-        // )
         
     }
 
     @Override
     public void onClose() {
         // Stop any handlers here
-        WhyNot.LOGGER.info("los contadores en cola >> ");
+        contadorClase contador;
 
         for(int c = 0; c < contadoresCola.size() ; c++){
-            WhyNot.LOGGER.info(contadoresCola.get(c).nombre);
-            // addNuevoContador(contadoresCola.get(c));
-            contadoresCola.get(c).startCounter(5);
+            contador = contadoresCola.get(c);
+            // contadoresCola.get(c).startCounter(5);
+            if(contador.tieneTiempo()){
+                contador.startCounter(contador.tiempo());
+            } else {
+                contador.startCounter(5);
+            }
+
         }
-        WhyNot.LOGGER.info("Se cerro la ventana de contadores");
+        WhyNot.imprimir("Se cerro la ventana de contadores");
 
         // Call last in case it interferes with the override
         super.onClose();
     }
 
     private void addNuevoContador(contadorClase contador){
+        contadoresCola.add(contador);
         WhyNot.contadores.add(contador);
     }
+    void reiniciarValor(EditBox lugarTexto){lugarTexto.setValue("");}
+
+    private contadorClase construitRespecto(EditBox lugarTexto, EditBox tiempo){
+        contadorClase contador;
+        if(!tiempo.getValue().isEmpty() && !lugarTexto.getValue().isEmpty()){
+            contador = new contadorClase(width, height, lugarTexto.getValue(), Integer.parseInt(tiempo.getValue()));
+            reiniciarValor(lugarTexto);
+            reiniciarValor(tiempo);
+        } else if(!lugarTexto.getValue().isEmpty()){
+            contador = new contadorClase(width, height, lugarTexto.getValue());
+            reiniciarValor(lugarTexto);
+            reiniciarValor(tiempo);
+        } else {
+            WhyNot.imprimir("[!!]  No se pudo crear el contador");
+            return null;
+        }
+        return contador;
+
+    }
+
+
+
 }

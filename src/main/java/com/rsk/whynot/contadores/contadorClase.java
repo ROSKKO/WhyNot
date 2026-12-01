@@ -21,6 +21,7 @@ public class contadorClase {
     public int posX;
     public int posY;
     public final String nombre;
+    public int tiempo = 0;
     
     public int counterTicks = 0;
 
@@ -50,6 +51,17 @@ public class contadorClase {
         this.finalY = inicialY - 10;
     }
 
+    public contadorClase(int x, int y, String nombre, int tiempo){
+        this.posX = x;
+        this.posY = y;
+        this.nombre = nombre;
+        
+        this.inicialY = calcularY(posYInicial());
+        this.finalY = inicialY - 10;
+        
+        this.tiempo = tiempo;
+    }
+
     public int MinsaSegs(int mintos) {return mintos*60;}
     
 
@@ -64,8 +76,6 @@ public class contadorClase {
             maxTicks=segundos*20;
         }
         completionDisplayTicks = 0;
-        WhyNot.LOGGER.info("cant de contadores en Whynot.contadores >> " + WhyNot.contadores.size());
-        // WhyNot.contadores.add(this);
 
     }
 
@@ -103,12 +113,17 @@ public class contadorClase {
         // }
     }
 
+    /**
+     * TODO: queda por hacer:
+     *  - borrar el contador viejo en hudContador.java
+     *  - implementar el sonido para los multiples contadores
+    */
     public void tick(){
         WhyNot.LOGGER.info("Este es el tick de >> " + this.nombre );
         if(! graficos.equals(null)){
             if(counting){
-
                 counterTicks++;
+                this.corregirPosY();
             }
     
         }
@@ -143,36 +158,35 @@ public class contadorClase {
 
 
 
-    public int largo(){ // NO SE USA
-        return Minecraft.getInstance().font.width(
-            Component.translatable(WhyNot.MODID + ".tiempoRestante").toString() + Math.max((maxTicks - counterTicks) / 20, 0) + "s"
-        );
-    }
+    // public int largo(){ // NO SE USA
+    //     return Minecraft.getInstance().font.width(
+    //         Component.translatable(WhyNot.MODID + ".tiempoRestante").toString() + Math.max((maxTicks - counterTicks) / 20, 0) + "s"
+    //     );
+    // }
 
     public boolean terminado(){
         return counterTicks >= maxTicks && counting;
     }
 
+    public boolean tieneTiempo(){return tiempo!=0;}
+
     public int tiempoRestante(){
         return Math.max((maxTicks-counterTicks)/20, 0);
     }
 
-    public int posY(){return posY;} // NO SE USA 
-
-    // configurar posiciones dinamicas
-
-    public int posXInicial(String texto){ // NO SE USA
-        // posX deberia ser la width entera
-        return posX - Minecraft.getInstance().font.width(texto) - 10 - 4;
-    }
 
     public int posYInicial(){
         return 22;
     }
 
-    public int posYFinal(){return 8;} // NO SE USA
-
     public int tamanioRectangulo(){return posYInicial() - 14;}
+
+    public int tiempo(){return tiempo;}
+
+    public void corregirPosY(){
+        inicialY = this.calcularY(this.posYInicial());
+        finalY = inicialY - 10;
+    }
 
     
     int calcularY(int y){
@@ -185,7 +199,10 @@ public class contadorClase {
     int calcularPos(int posY){
         int nuevaPos = posY;
         for(int i=0;i<WhyNot.contadores.size();i++){
-            nuevaPos += WhyNot.contadores.get(i).tamanioRectangulo() * 2; 
+            if(WhyNot.contadores.get(i) == this){
+                return nuevaPos;
+            }
+            nuevaPos += WhyNot.contadores.get(i).tamanioRectangulo() * 2;
         }
         return nuevaPos;
     }

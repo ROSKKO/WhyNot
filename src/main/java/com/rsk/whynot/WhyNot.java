@@ -2,6 +2,9 @@ package com.rsk.whynot;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 
@@ -73,16 +76,37 @@ public class WhyNot {
                     contadores.remove(contadores.get(c));
                     continue;
                 }
-                WhyNot.LOGGER.info("Contador >> " + contadores.get(c).nombre + "\n"+
-                " Tiempo >> " + contadores.get(c).counterTicks + "\n"+
-                " Terminado? >> " + contadores.get(c).terminado());
                 contadores.get(c).tick();
 
             }
+            revisarContadores(contadores);
         }
     }
 
     public static boolean hayContadoresEn(LinkedList<contadorClase> lista){
         return lista.size() > 0;
+    }
+
+    static void revisarContadores(LinkedList<contadorClase>lista){
+        int index;
+        List<String> terminadosNombres = lista.stream().filter(c -> c.terminado()).map(c -> c.nombre).collect(Collectors.toList());
+        for(int n=0; n < terminadosNombres.size(); n++){
+            index = indexNombre(lista, terminadosNombres.get(n));
+            if(index != -1){
+                contadores.get(index).counting = false;
+                contadores.remove(contadores.get(index));
+            }
+        }
+    }
+
+    public static void imprimir(String texto){LOGGER.info(texto);}
+
+    static int indexNombre(LinkedList<contadorClase> lista, String nombre){
+        for(int l=0; l < lista.size(); l++){
+            if(lista.get(l).nombre == nombre){
+                return l;
+            }
+        }
+        return -1;
     }
 }
