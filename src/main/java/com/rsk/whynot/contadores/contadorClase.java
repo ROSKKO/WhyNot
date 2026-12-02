@@ -119,7 +119,6 @@ public class contadorClase {
      *  - implementar el sonido para los multiples contadores
     */
     public void tick(){
-        WhyNot.LOGGER.info("Este es el tick de >> " + this.nombre );
         if(! graficos.equals(null)){
             if(counting){
                 counterTicks++;

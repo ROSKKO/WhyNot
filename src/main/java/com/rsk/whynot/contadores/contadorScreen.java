@@ -1,10 +1,12 @@
 package com.rsk.whynot.contadores;
 
+import java.awt.Color;
 import java.util.LinkedList;
 
 import com.rsk.whynot.WhyNot;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -14,6 +16,7 @@ public class contadorScreen extends Screen {
 
     private final int CANT_MAX = 3;
     private LinkedList<contadorClase> contadoresCola = new LinkedList<contadorClase>();
+    long tiempoAviso = 0;
 
     private final Screen parent;
     public contadorScreen(Screen parent){
@@ -26,12 +29,20 @@ public class contadorScreen extends Screen {
     protected void init(){
         int width = this.width/2;
         int height = this.height/2;
-        EditBox lugarTexto = new EditBox(Minecraft.getInstance().font, width - 60, height - 10,80,20, title);
-        EditBox tiempo = new EditBox(Minecraft.getInstance().font, width - 60, height - 40 , 80, 20, title);
+        EditBox lugarTexto = new EditBox(Minecraft.getInstance().font, width - 20, height - 10,80,20, title);
+        EditBox tiempo = new EditBox(Minecraft.getInstance().font, width - 20, height - 40 , 80, 20, title);
 
         this.addRenderableWidget(lugarTexto);
 
         this.addRenderableWidget(tiempo);
+
+        this.addRenderableOnly( (guiGraphics, mouseX, mouseY, partialTick) -> 
+                                    {this.dibujarTextoEn(guiGraphics,".tiempo", width - 30 , height - 35);});
+
+        this.addRenderableOnly( (guiGraphics, mouseX, mouseY, partialTick) -> 
+                                    {this.dibujarTextoEn(guiGraphics, ".nombre", width - 30, height - 5);});
+
+        this.addRenderableOnly((guiGraphics, mouseX, mouseY, partialTick) -> {this.dibujarAviso(guiGraphics);});
 
         this.addRenderableWidget(
            Button.builder(
@@ -39,17 +50,17 @@ public class contadorScreen extends Screen {
             b -> {
                 if(WhyNot.contadores.size() < CANT_MAX &&
                     !lugarTexto.getValue().isEmpty()){
-                    WhyNot.LOGGER.info("Se crea un nuevo contador");
 
                     contadorClase contadorNuevo = construitRespecto(lugarTexto, tiempo);
                     if(contadorNuevo!=null){
                         addNuevoContador(contadorNuevo);
                     }
                 } else {
-                    WhyNot.LOGGER.info("[!!] No se puede crear nuevo contador");
+                    WhyNot.imprimir("[!!] No se puede crear nuevo contador");
+                    this.aviso();
                 }
             }
-        ).bounds(width + 25, height - 15, 50, 30)
+        ).bounds(width + 60 + 25, height - 15, 50, 30)
         .build()
         ); 
 
@@ -95,10 +106,24 @@ public class contadorScreen extends Screen {
             reiniciarValor(tiempo);
         } else {
             WhyNot.imprimir("[!!]  No se pudo crear el contador");
+            this.aviso();
             return null;
         }
         return contador;
 
+    }
+
+    private void dibujarTextoEn(GuiGraphics g,String texto, int posX, int posY){
+        int longitud = Minecraft.getInstance().font.width(Component.translatable(WhyNot.MODID+texto));
+        g.drawString(Minecraft.getInstance().font, Component.translatable(WhyNot.MODID + texto), posX - longitud , posY, Color.WHITE.getRGB());
+    }
+
+    private void aviso(){tiempoAviso = System.currentTimeMillis() + 3000;}
+
+    private void dibujarAviso(GuiGraphics g){
+        if(System.currentTimeMillis() > tiempoAviso)return;
+        g.drawCenteredString(Minecraft.getInstance().font,Component.translatable(WhyNot.MODID + ".limiteContadores"),
+         width/2 , height - Minecraft.getInstance().font.lineHeight - 25, Color.red.getRGB());
     }
 
 
